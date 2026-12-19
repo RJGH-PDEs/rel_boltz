@@ -197,17 +197,22 @@ zero matrix to roundoff (`~1e-7`, stronger than antisymmetry — it holds per-en
 
 ## Choosing quadrature orders (verified — see `docs/claude_memory/`)
 
-Quadrature orders are not free parameters; they were pinned by the conservation/convergence sweeps:
+Quadrature orders are not free parameters. Counting polynomial degrees gives them directly: **`n_laguerre ≥ 3n-2`**
+(7, 10, 13 for n=3, 4, 5) and Lebedev order `≥ 4(n-1)` (9, 13, 17). An entry's radial degree is
+`(k_i+l_i)+(k_s+l_s)+(k_u+l_u)`, and `N` Gauss points are exact up to degree `2N-1`. The conservation sweep **cannot** pin
+`n_laguerre`: conserved test functions have `k_i+l_i ≤ 1`, so their entries have lower degree. See `exact/README.md`.
 
 - **n=3:** `n_laguerre=7`, `n_lebedev=9` (at `n_lebedev=7`, conservation fails for `l=2` entries).
 - **n=4:** `n_laguerre=11`, `n_lebedev=13` (the `l=3` entries need both; intermediate Lebedev orders
   are non-nested and can get *worse*, so don't trust them).
-- **n=5:** `n_laguerre=11` (unchanged from n=4), `n_lebedev=17` (up from 13, for the new `l=4`
-  entries) — 161,051,000 quadrature points, built and saved to
+- **n=5:** **`n_laguerre=13`**, `n_lebedev=17`. The saved tensor used `n_laguerre=11`, which is **too low**: its
+  1,350 large entries of radial degree ≥ 22 are off by up to 2.6%; all others are correct. The n=5 results so far do
+  not change (differences ≤ 5e-9, `exact/n5_impact.py`, `exact/n5_transport.py`), but use `exact/exact_tensor.py` for
+  new n=5 work, especially strongly anisotropic runs. The saved run: 161,051,000 quadrature points, in
   `src/quadratures/collision_lag11_leb17.pkl`. Full tensor **computed on TACC** (job 3472070,
   4.38h, `results/tensor_n5_lag11_leb17_sparse_fast.pkl`, 285,750 entries), sparsified
-  (`sparse_operators/sparse_n5_lag11_leb17.pkl`, the canonical untagged name), and validated —
-  both statically (see `docs/claude_memory/project_fast_tensor_computation.md`) and dynamically,
+  (`sparse_operators/sparse_n5_lag11_leb17.pkl`, the canonical untagged name), and checked (neither
+  check could see the radial error) — both statically (see `docs/claude_memory/project_fast_tensor_computation.md`) and dynamically,
   via a full `time_ev.py` run matching the analytical Jüttner equilibrium (see
   `docs/claude_memory/project_time_evolution.md`).
 
@@ -236,6 +241,13 @@ instead of restarting) and validated: exact combinatorial match to the expected 
 sparsity-rule violations, no NaN/Inf, mass conservation at the roundoff floor, and momentum/energy
 conservation confirmed via the antisymmetric-pair check described in "Verification" above. See
 `docs/claude_memory/project_fast_tensor_computation.md` for full numbers.
+
+## Exact tensor (`exact/`) — use this for new tensors
+
+`exact/exact_tensor.py` computes the same tensor with 3 integrals instead of 8, as `C = A × Gaunt` (n=5 in 0.01 s, n=20 in
+about 160 s). Saved tensors are `2C`. It agrees with the original integrand for all blocks at n=5, 6, 10 (`exact/check_steps.py`) and with
+two published sources (`exact/check_published.py`). Not yet connected to `time_ev.py`. For n ≥ 10 use the matched basis
+(`exact/matched_basis.py`): the mass matrix of the current basis is badly conditioned. See `exact/README.md`.
 
 ## k_i scaling write-up (`docs/tensor_k_scaling.tex`)
 

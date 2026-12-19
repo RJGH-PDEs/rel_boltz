@@ -13,8 +13,8 @@ account), and is not covered by git — hence this in-repo backup.
 `MEMORY.md` is the index; each other file holds one fact:
 
 - `project_quadrature_params.md` — verified quadrature orders (n=3: n_laguerre=7,
-  n_lebedev=9; n=4: n_laguerre=11, n_lebedev=13; n=5: n_laguerre=11, n_lebedev=17)
-  with conservation-test reasoning.
+  n_lebedev=9; n=4: n_laguerre=11, n_lebedev=13; n=5: n_laguerre=13, n_lebedev=17;
+  the saved n=5 tensor used n_laguerre=11, too low) with the reasoning.
 - `project_initial_condition.md` — the "hot" radial initial condition
   (coeff[0]=2.0, coeff[9]=-0.8, rest zero).
 - `project_time_evolution.md` — successful time-evolution runs, stability rule
@@ -30,6 +30,7 @@ account), and is not covered by git — hence this in-repo backup.
   on TACC, job 3472070, 4.38h) — includes the momentum/energy
   antisymmetric-conservation subtlety (mass vanishes per-entry; momentum/
   energy only vanish under the `f1<->f2` antisymmetrized sum).
+- `project_exact_tensor.md` — the `exact/` method, its checks and next steps.
 
 ## Restoring
 

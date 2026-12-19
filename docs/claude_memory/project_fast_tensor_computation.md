@@ -313,3 +313,9 @@ scale (`~1e-7`), which matches the roundoff floor seen everywhere else.
 **n=5 tensor: fully validated, both mechanically (combinatorics, sparsity
 rules, no NaN/Inf) and physically (rigorous, complete conservation check).**
 Ready for `time_evol/time_ev.py`.
+
+## Correction (2026-12-19): the n=5 tensor has a radial quadrature error
+
+"Fully validated" above is too strong. `n_laguerre=11` is too low for n=5 (13 needed): 1,350 large entries are off by
+up to 2.6%. None of the checks above could see it. The n=5 results so far do not change (<= 5e-9). Details and the rule
+in [[project_quadrature_params]]; comparison scripts in `exact/`.

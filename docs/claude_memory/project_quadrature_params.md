@@ -1,11 +1,19 @@
 ---
 name: project-quadrature-params
-description: Verified quadrature parameters for n=3/n=4/n=5 collision tensors — n_lebedev minimum 9/13/17, n_laguerre 7/11/11
+description: Verified quadrature parameters for n=3/n=4/n=5 collision tensors — n_lebedev minimum 9/13/17, n_laguerre 7/11/13 (rule: n_laguerre >= 3n-2; the saved n=5 tensor used 11, too low)
 metadata: 
   node_type: memory
   type: project
   originSessionId: 12cac65b-881c-4cee-9420-9f57a1d42b0f
 ---
+
+> **CORRECTION (2026-12-19): n=5 needs `n_laguerre=13`, not 11.** Rule: `n_laguerre >= 3n-2` (7, 10, 13 for n=3, 4, 5).
+> An entry's radial degree is `(k_i+l_i)+(k_s+l_s)+(k_u+l_u)`; `N` Gauss points are exact up to degree `2N-1`.
+> In the saved n=5 tensor (11 points) all 1,350 large entries of degree >= 22 are wrong, by up to 2.6%, and none of
+> degree <= 21. **Why the sweep below missed it:** it used only conserved test functions, which have `k_i+l_i <= 1`, so
+> degree <= 17: they are exact from 9 points on and say nothing about the rest.
+> **How to apply:** choose `n_laguerre` by the degree count, never by conservation tests. n=5 results so far do not
+> change (<= 5e-9); for new n=5 work use `exact/exact_tensor.py`. See `exact/README.md`.
 
 For the n=3 relativistic Boltzmann collision tensor, the verified quadrature parameters are:
 
@@ -95,7 +103,7 @@ substantial jump — worth estimating total n=4 tensor compute cost (point
 count increase x larger sparse index set, since n=4 has more (k,l,m) triples
 than n=3) before launching on TACC.
 
-## n=5: confirmed n_laguerre=11 (unchanged), n_lebedev=17 (not 13) — 161,051,000 pts
+## n=5: n_laguerre=11 (WRONG, needs 13: see correction at top), n_lebedev=17 (not 13) — 161,051,000 pts
 
 Repeated the same two-step, one-parameter-at-a-time diagnostic for n=5
 (introduces `l=4` trial functions). Added 6 new `l=4` conservation cases to
@@ -118,8 +126,8 @@ n_laguerre=11:  e.g. mass[4,4,-4] = -1.445211e+05   (Δ from 9: ~1e-6 rel)
 n_laguerre=13..19: unchanged to 6 sig figs
 ```
 
-`n_laguerre=11` is sufficient — same value as n=4, did not need to grow
-further despite k now reaching 4.
+~~`n_laguerre=11` is sufficient~~ — only for these conserved entries. Superseded: see
+the correction at the top.
 
 **Important trap avoided:** an earlier angular-only sweep at the *old* n=4
 fixed value `n_laguerre=7` (i.e. before running the radial check above) showed
@@ -144,7 +152,7 @@ n_lebedev=17  (161,051,000 pts, built in 71.8s):
     l=4 cases: 1e-9 to 1e-11   (machine zero — all 8 cases, including l=2/l=3 baselines)
 ```
 
-**How to apply:** for n=5, use `n_laguerre=11` (unchanged from n=4) and
+**What was run** (superseded: use `n_laguerre=13`): `n_laguerre=11` and
 `n_lebedev=17` (up from n=4's 13) together — **161,051,000 quadrature points**.
 This is `~3.28x` more points than n=4's 49,032,104, driven entirely by the
 angular side; sparse entry count is `285,750` (vs n=4's `44,480`, `~6.4x`
