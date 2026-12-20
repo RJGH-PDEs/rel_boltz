@@ -251,6 +251,9 @@ two published sources (`exact/check_published.py`). Not yet connected to `time_e
 
 `exact/fast_q.py` evaluates `Q(g,g)` from `A` and the Gaunt numbers without the full tensor (all l, m; n=15 in 66 ms for 32 space points).
 
+**No tensor at all** (branch `tensor-free`): `exact/tensor_free.py`, products at points on the light cone; read `exact/light_cone.md` first. Any K, L up to about 20 (it loses
+digits above). The derivation is not yet checked by a person; the isotropic case is known (Bazow et al.), so do not call it new.
+
 **Space-dependent runs at larger n** (`exact/transport_large_n.py`, `transport_vary_q.py`, `transport_vary_beta.py`; data in `exact/data/`, figures in
 `exact/figures/`): the manuscript's 1D wave, with the polar axis along x so that only m = 0 is needed. Main results: n=4 and n=5 cannot be used after t ≈ 50;
 12 × 12 modes are good to about 1e-3 at t = 100; n=5 is enough in flat spacetime (error 0.002) and not with expansion (0.071). Angular modes matter

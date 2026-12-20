@@ -9,3 +9,4 @@
 - [Exact tensor](project_exact_tensor.md) — exact/, C = A x Gaunt, verified to n=10 and against published formulas; not yet in time_ev.py
 - [Prior work](project_prior_work.md) — Lu & Shi (arXiv 2507.14243) published the same homogeneous scheme; space-dependent runs not found elsewhere; see docs/prior_work.md
 - [Space-dependent wave at larger n](project_transport_large_n.md) — n=5 enough in flat spacetime, not with expansion; 12x12 good to 1e-3 at t=100; exact/transport_*.py
+- [Tensor-free operator on the light cone](project_light_cone.md) — works, stable for any K and L up to about 20; exact/tensor_free.py, exact/light_cone.md

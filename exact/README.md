@@ -133,6 +133,11 @@ collisions: flat with strength 0.1 and expanding with strength 1 have the same t
 that fade leave the late fine angular structure alone. At strengths 0.3 and 0.1 with expansion, 8 x 10 and 12 x 12 still differ by 0.015 and 0.04.
 All of this is one wave shape, in one space dimension, symmetric about x.
 
+## The collision operator with no tensor at all
+
+`tensor_free.py`: products at points on the light cone in Fourier space, in the spirit of Bobylev. Any K, and L up to about 20. It agrees with the tensor, for one evaluation (8e-13 at n = 10) and for
+a full run in space and time (1e-14, `transport_tensor_free.py`). Derivation, sources, tests and limits: **`light_cone.md`**.
+
 ## The collision operator without the full tensor
 
 `fast_q.py` computes Q(g,g) from A and the Gaunt numbers, for all l and m. Against the full tensor: 1e-15 to 6e-15 for n = 3, 5, 8. At n = 8, 1.1 ms

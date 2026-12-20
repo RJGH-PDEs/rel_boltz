@@ -33,6 +33,7 @@ account), and is not covered by git — hence this in-repo backup.
 - `project_exact_tensor.md` — the `exact/` method, its checks and next steps.
 - `project_prior_work.md` — Lu and Shi have the same homogeneous scheme; points to `docs/prior_work.md`.
 - `project_transport_large_n.md` — the space-dependent wave at larger n, flat against expanding.
+- `project_light_cone.md` — the collision operator with no tensor, on the light cone.
 
 ## Restoring
 
