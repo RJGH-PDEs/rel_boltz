@@ -114,3 +114,10 @@ See also Bobylev and Gamba on Maxwell models, for example arXiv cond-mat/0608397
 - A derivation checked by a person. The steps above were derived with Claude and confirmed only by the numbers.
 - Many space points at once; l above 20 (ideas: extra precision, several circles |t|, points off the cone).
 - It uses zero mass and sigma = 1.
+
+## Idea to try: split off the equilibrium
+
+From the Landau solver. With f = w + g and w the equilibrium, Q(w,w) = 0 and Q(f,f) = Q(w,g) + Q(g,w) + Q(g,g). Take the linear part from the tensor, which is accurate at large l, and
+only Q(g,g) from `tensor_free.py`. Here w is the first basis function (temperature 2) and is round, so the linear part is one K x K matrix for each l, the same for all m, and needs only the blocks of A
+with l_s = 0 or l_u = 0. The rounding error of Q(g,g) goes like the square of the size of g, so this should help most for small waves, and little for beta = 0.9. With expansion part of g does
+not die out, so the gain should be smaller than for Landau. The linear part could also be treated exactly in time. Not tested. First test: l = 20 and 30, how many digits are gained.

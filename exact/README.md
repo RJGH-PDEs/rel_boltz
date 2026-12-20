@@ -95,6 +95,17 @@ After t = 50 the signal itself is at most 0.071, so n = 4 and n = 5 cannot be us
 - Half the time step: 2e-8. Twice the space points: 1e-14.
 - The radial, time-step and space-point checks are in part 4 of `transport_vary_beta.py`.
 
+`transport_amplitude_large_n.py` (data in `data/`, figure `figures/transport_amplitude_large_n.png`): **the amplitude plot with collisions, n = 3, 4, 5 and n = 8, 10, 12**, beta = 0.1, q = 1/2. Difference in
+c/beta from 14 x 14:
+
+| K x L | 4 x 4 | 5 x 5 | 6 x 6 | 8 x 8 | 10 x 10 | 12 x 12 | 12 x 16 |
+|---|---|---|---|---|---|---|---|
+| to t = 100 | 0.13 | 0.079 | 0.026 | 8e-3 | 9e-4 | 2e-4 | 2e-4 |
+| to t = 200 | 0.13 | 0.079 | 0.057 | 0.041 | 8e-3 | 3.5e-3 | 4e-4 |
+| within 0.01 until t = | 19 | 32 | 50 | 142 | 200, the end | 200, the end | 200, the end |
+
+The signal is at most 0.070 after t = 50 and 0.023 after t = 100.
+
 `transport_vary_q.py` (data in `data/transport_vary_q.npz`, figure in `figures/`): the same wave for several q at 12 x 12, against the distance
 d = int t^-q dt, so that the collisionless curve is the same for all q.
 
