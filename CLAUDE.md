@@ -249,6 +249,23 @@ about 160 s). Saved tensors are `2C`. It agrees with the original integrand for 
 two published sources (`exact/check_published.py`). Not yet connected to `time_ev.py`. For n ≥ 10 use the matched basis
 (`exact/matched_basis.py`): the mass matrix of the current basis is badly conditioned. See `exact/README.md`.
 
+`exact/fast_q.py` evaluates `Q(g,g)` from `A` and the Gaunt numbers without the full tensor (all l, m; n=15 in 66 ms for 32 space points).
+
+**Space-dependent runs at larger n** (`exact/transport_large_n.py`, `transport_vary_q.py`, `transport_vary_beta.py`; data in `exact/data/`, figures in
+`exact/figures/`): the manuscript's 1D wave, with the polar axis along x so that only m = 0 is needed. Main results: n=4 and n=5 cannot be used after t ≈ 50;
+12 × 12 modes are good to about 1e-3 at t = 100; n=5 is enough in flat spacetime (error 0.002) and not with expansion (0.071). Angular modes matter
+most; radial convergence is slow. Limits are listed in `exact/README.md`. The original space-dependent code is the separate project
+`/Users/rjgh/Documents/Research/Projects/rel_transport`.
+
+## Prior work — read before claiming anything is new (`docs/prior_work.md`)
+
+Lu and Shi (Phys. Rev. C 113, 034917, 2026; arXiv 2507.14243 and 2509.23978) published the **same homogeneous scheme**: same operator,
+same trial and test spaces, same coefficients to round-off. They have no space-dependent runs and no FLRW. The full problem
+(space and expansion) was not found solved elsewhere, in a limited search.
+`docs/prior_work.md` has the comparison, the sources for each piece of `exact/`, what was not found, and what it means for the
+manuscript. The current manuscript (with its scripts and the space-dependent runs) is in
+`/Users/rjgh/Documents/Research/Latex/relativistic_boltzmann_manuscript`; read-only from here, like the older one above.
+
 ## k_i scaling write-up (`docs/tensor_k_scaling.tex`)
 
 `docs/tensor_k_scaling.tex` is a standalone document recording numerical observations about how

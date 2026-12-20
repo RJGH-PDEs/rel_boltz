@@ -11,5 +11,5 @@ derivation is not yet checked by hand by the user, who wants it written out in t
 
 **Why:** n = 5 took 4.4 h on TACC, now 0.01 s; it also showed that the saved n = 5 tensor has a radial quadrature error ([[project-quadrature-params]]).
 
-**How to apply:** use it for any new tensor. Next steps discussed: write the derivation; feed the n = 5 tensor to `time_ev.py`; then a `Q(f,f)`
-that uses A and the Gaunt numbers without the full tensor, for n >= 10.
+**How to apply:** use it for any new tensor. `exact/fast_q.py` gives `Q(f,f)` without the full tensor (done, checked to n = 8). Next steps discussed: write the derivation;
+feed the n = 5 tensor to `time_ev.py`. Runs with it: [[project-transport-large-n]]. Prior work: [[project-prior-work]].

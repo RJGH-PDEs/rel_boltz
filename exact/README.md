@@ -75,14 +75,86 @@ n = 5 run could still see them.
 **Mass matrix.** For l = 0 its condition number is 3e2, 4e3, 4e4, 4e9 for n = 3, 4, 5, 10. With Laguerre polynomials in
 r/2 for the test functions (same spaces) it is the identity. `matched_basis.py` uses that basis.
 
+## The space-dependent test at larger n (2026-12-19)
+
+The transport amplitude test of the manuscript (1D wave, beta = 0.1, J_2, q = 1/2), K radial and L angular modes. The wave is symmetric about
+x, so with x as the polar axis only m = 0 is needed; this reproduces the stored manuscript curves for n = 3, 4, 5 (5e-9 at n = 5,
+which is the known error of the saved tensor).
+
+`transport_large_n.py` (data in `data/transport_large_n.npz`): with collisions to t = 100, largest difference in c/beta from K = 8, L = 24.
+After t = 50 the signal itself is at most 0.071, so n = 4 and n = 5 cannot be used there.
+
+| K x L | 4 x 4 | 5 x 5 | 6 x 6 | 8 x 8 | 8 x 10 | 8 x 12 |
+|---|---|---|---|---|---|---|
+| | 0.13 | 0.079 | 0.026 | 0.008 | 8e-4 | 2e-5 |
+
+- These share the radial modes of the reference, so the last columns show **only the angular error**. Radial error with L = 12, against K = 12:
+  5.4e-3, 2.5e-3, 1.1e-3, 3.6e-4 for K = 4, 6, 8, 10. Expect 1e-3 to 2e-3 in total for 8 x 12.
+- Radial convergence is slow. Without collisions, against the exact solution: 3.8e-2 at K = 8, 2.1e-2 at K = 12. Possible reason, not tested: the factor r^l.
+- With collisions 10 times weaker n = 5 is off by 0.45, and K = 10 and 12 still differ by 5e-3: not converged.
+- Half the time step: 2e-8. Twice the space points: 1e-14.
+- The radial, time-step and space-point checks are in part 4 of `transport_vary_beta.py`.
+
+`transport_vary_q.py` (data in `data/transport_vary_q.npz`, figure in `figures/`): the same wave for several q at 12 x 12, against the distance
+d = int t^-q dt, so that the collisionless curve is the same for all q.
+
+| q | 0 (flat) | 1/5 | 1/3 | 1/2 | 2/3 | 1 | no collisions |
+|---|---|---|---|---|---|---|---|
+| non-fluid part of the wave at d = 18 | 0.05 | 0.08 | 0.09 | 0.19 | 0.55 | 0.95 | 1.00 |
+| changes with resolution by about | 4e-4 | 4e-4 | 4e-4 | 1e-3 | 1e-2 | 4e-2 | 5e-2 |
+
+"Non-fluid": norm, in the orthonormal basis, of the first Fourier mode without its density, momentum and energy. The last row is for c/beta
+(K = 8 against 12, L = 10 against 12). In flat space the wave is a damped sound wave (first return at d = 10.8; sound period 2 pi sqrt(3) = 10.9).
+The total amount of collisions, int t^(-3q) dt, is finite only for q > 1/3.
+
+`transport_vary_beta.py` (data in `data/transport_vary_beta.npz`): larger waves, 12 x 12 modes, to d = 18 (t = 100 for q = 1/2, t = 19 for q = 0).
+
+| beta = 0.9 | flat, q = 0 | expanding, q = 1/2 |
+|---|---|---|
+| largest change of c/beta from the linear limit (beta = 0.01) | 0.11 | 0.028 |
+| largest second harmonic / mean density | 0.17 (d = 9.7) | 0.044 (d = 3.3) |
+| non-fluid part at d = 18 | 0.046 | 0.173 |
+
+- At beta = 0.1 the change from the linear limit is only 1.3e-3 (flat) and 2.9e-4 (expanding): the manuscript's test is almost linear.
+- Without collisions the second harmonic is zero to round-off, as it must be.
+- Conservation 1e-15 in all runs. Resolution at beta = 0.9: first harmonic 4e-4 (flat), 1.2e-3 (expanding). **The late second harmonic of the
+  expanding case is not resolved**: 7.6e-3 between L = 10 and 12, as large as its value there.
+
+**Error of n = 5** in c/beta, against 12 x 12 (beta = 0.9; nearly the same at 0.1). Figure: `figures/transport_n5_flat_vs_expanding.png`.
+
+| collision strength | flat | expanding | late signal, flat / expanding |
+|---|---|---|---|
+| 1 | 0.002 | 0.071 | 0.42 / 0.06 |
+| 0.3 | 0.002 | 0.23 | 0.16 / 0.07 |
+| 0.1 | 0.014 | 0.45 | 0.07 / 0.07 |
+
+So n = 5 is enough for this wave in flat spacetime unless collisions are weak, and is not enough with expansion. It is not only the total amount of
+collisions: flat with strength 0.1 and expanding with strength 1 have the same total up to d = 18 (1.8), and the errors are 0.014 and 0.071. Collisions
+that fade leave the late fine angular structure alone. At strengths 0.3 and 0.1 with expansion, 8 x 10 and 12 x 12 still differ by 0.015 and 0.04.
+All of this is one wave shape, in one space dimension, symmetric about x.
+
+## The collision operator without the full tensor
+
+`fast_q.py` computes Q(g,g) from A and the Gaunt numbers, for all l and m. Against the full tensor: 1e-15 to 6e-15 for n = 3, 5, 8. At n = 8, 1.1 ms
+against 6.7 ms for 32 space points, and 0.6 MB against 96 MB. n = 15: 66 ms, 18 MB.
+
+## What has been done before
+
+**The tensor and every ingredient are known**; see `docs/prior_work.md` (search of 2026-12-19). In short: Lu and Shi (arXiv 2507.14243) have
+this operator in the same spaces, with exact sums for the entries; Wagner, Ambrus and Molnar (2309.09335) have the omega integral of
+step 2; Hiemstra, Kessler and Abdelmalik (2605.28475) have step 3 for the classical equation. We did not find the three steps put together.
+
 ## Not done, not known
 
 - Step 3 may also turn the "Directional sparsity" conjecture of the manuscript into a theorem, since the m-dependence
   is all in the Gaunt numbers. To be checked by hand.
-- Time evolution with the new tensor for l > 0, and other cross sections.
+- A space-dependent run without symmetry about x (all m) at larger n, with `fast_q.py`; other wave shapes; other cross sections.
+- `time_ev.py` still uses the saved tensors.
 
 ## Running
 
 With the `ttenv` environment, from this folder: `python compare_saved.py`, `python matched_basis.py`,
-`python one_entry.py`, `python check_steps.py`, `python check_published.py`, `python n5_impact.py`, `python n5_transport.py`.
-`compare_saved.py` and the two `n5_` scripts need the saved tensors in `src/results/` (not in git); `n5_transport.py` also needs the manuscript and `rel_transport` repos.
+`python one_entry.py`, `python check_steps.py`, `python check_published.py`, `python n5_impact.py`, `python n5_transport.py`, `python fast_q.py`,
+`python transport_large_n.py data/transport_large_n.npz` (about 10 min), `python transport_vary_q.py` (1 min),
+`python transport_vary_beta.py` (about 5 min).
+`compare_saved.py` and the two `n5_` scripts need the saved tensors in `src/results/` (not in git); `n5_transport.py` also needs the manuscript and `rel_transport` repos, and `transport_large_n.py` the manuscript's.

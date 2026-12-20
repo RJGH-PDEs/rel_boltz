@@ -31,6 +31,8 @@ account), and is not covered by git — hence this in-repo backup.
   antisymmetric-conservation subtlety (mass vanishes per-entry; momentum/
   energy only vanish under the `f1<->f2` antisymmetrized sum).
 - `project_exact_tensor.md` — the `exact/` method, its checks and next steps.
+- `project_prior_work.md` — Lu and Shi have the same homogeneous scheme; points to `docs/prior_work.md`.
+- `project_transport_large_n.md` — the space-dependent wave at larger n, flat against expanding.
 
 ## Restoring
 
